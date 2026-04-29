@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarefas Social Media — Maio 2026 · Villa Veneza</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F9F7F3;
+  --surface: #FFFFFF;
+  --surface2: #F3F0EB;
+  --charcoal: #1A1815;
+  --dark: #2E2B26;
+  --muted: #8C8880;
+  --border: #E5E0D8;
+  --border2: #D5CFC5;
+  --gold: #B8924A;
+  --gold-light: #F5EDD8;
+  --gold-pale: #FBF7EF;
+
+  --s1: #3D6E50;
+  --s1-bg: #EBF3EE;
+  --s1-mid: #A8CEB6;
+  --s2: #2A5F7A;
+  --s2-bg: #E5EFF5;
+  --s2-mid: #93BBCE;
+  --s3a: #8A5E28;
+  --s3a-bg: #F3E9D8;
+  --s3a-mid: #CFA86E;
+  --s3b: #5E3F8A;
+  --s3b-bg: #EDE8F5;
+  --s3b-mid: #BAABDA;
+  --s4: #8A2E28;
+  --s4-bg: #F3E5E4;
+  --s4-mid: #CFABA8;
+
+  --done: #E8F5E9;
+  --done-border: #81C784;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--charcoal);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ──── HEADER ──── */
+.header {
+  background: var(--charcoal);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,.18);
+}
+.header-top {
+  padding: 1.5rem 2.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.brand-lock {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--gold);
+  letter-spacing: .02em;
+}
+.brand-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255,255,255,.2);
+  margin: 0 2px;
+  align-self: center;
+}
+.brand-doc {
+  font-size: .78rem;
+  font-weight: 300;
+  color: rgba(255,255,255,.45);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.meta-chip {
+  font-size: .7rem;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 20px;
+  letter-spacing: .05em;
+}
+.chip-gold { background: rgba(184,146,74,.15); color: var(--gold); border: 1px solid rgba(184,146,74,.25); }
+.chip-white { background: rgba(255,255,255,.08); color: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.1); }
+
+/* ──── NAV ──── */
+.nav {
+  display: flex;
+  padding: 0 2.5rem;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  padding: 10px 16px;
+  font-size: .75rem;
+  font-weight: 400;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all .18s;
+  white-space: nowrap;
+  font-family: 'Outfit', sans-serif;
+}
+.nav-btn:hover { color: rgba(255,255,255,.75); }
+.nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); font-weight: 500; }
+
+/* ──── MAIN ──── */
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 2rem 5rem;
+}
+.panel { display: none; animation: fadeUp .22s ease; }
+.panel.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ──── INTRO CARD ──── */
+.intro-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: 0 0 12px 12px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2rem;
+}
+.intro-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-bottom: .5rem;
+  line-height: 1.25;
+}
+.intro-body {
+  font-size: .83rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.intro-body strong { color: var(--dark); font-weight: 500; }
+
+/* ──── SECTION TITLE ──── */
+.sec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2rem 0 1rem;
+}
+.sec-bar {
+  width: 4px;
+  height: 22px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.sec-label {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sec-date {
+  font-size: .72rem;
+  font-weight: 500;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+/* ──── TASK CARD ──── */
+.task-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: .75rem;
+  overflow: hidden;
+  transition: box-shadow .18s, transform .18s;
+}
+.task-card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transform: translateY(-1px);
+}
+.task-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  user-select: none;
+}
+.task-check {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border2);
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  cursor: pointer;
+  transition: all .15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+.task-check:hover { border-color: var(--gold); }
+.task-check.checked { background: var(--gold); border-color: var(--gold); }
+.task-check.checked::after { content: '✓'; font-size: 11px; color: #fff; font-weight: 600; }
+.task-info { flex: 1; min-width: 0; }
+.task-day {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .18rem;
+}
+.task-title {
+  font-size: .93rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  line-height: 1.35;
+}
+.task-pills {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: .45rem;
+}
+.tpill {
+  font-size: .63rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: .03em;
+}
+.tp-ig { background: #EDE8F8; color: #5030A0; }
+.tp-tk { background: #E3F7F4; color: #127566; }
+.tp-reel { background: #FFF0E0; color: #9B5A00; }
+.tp-story { background: #E8F4FE; color: #0A5A8F; }
+.tp-carrousel { background: #F0EBF8; color: #5E3A8F; }
+.tp-feed { background: #E8F5E9; color: #2E7D40; }
+.tp-urgent { background: #FEECEC; color: #C0392B; }
+.task-expand {
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+  margin-top: 3px;
+  transition: transform .18s;
+}
+.task-expand.open { transform: rotate(180deg); }
+
+.task-body {
+  display: none;
+  padding: 0 1.25rem 1rem 3.3rem;
+  border-top: 1px solid var(--border);
+}
+.task-body.open { display: block; }
+
+.task-grid {
+  display: grid;
+  gap: 10px;
+  padding-top: .85rem;
+}
+.tg-item {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: .8rem 1rem;
+  border: 1px solid var(--border);
+}
+.tg-label {
+  font-size: .65rem;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .5rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tg-icon { font-size: .85rem; }
+.tg-content {
+  font-size: .81rem;
+  color: var(--dark);
+  line-height: 1.7;
+}
+.tg-content li { padding-left: .5rem; margin-left: .5rem; margin-bottom: .2rem; }
+.copy-block {
+  background: #FAFAF8;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+  padding: .65rem .9rem;
+  font-size: .8rem;
+  font-style: italic;
+  color: var(--dark);
+  line-height: 1.65;
+  margin-top: .4rem;
+}
+.hora-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: var(--gold-light);
+  border: 1px solid rgba(184,146,74,.2);
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-right: 6px;
+  margin-bottom: 4px;
+  letter-spacing: .04em;
+}
+
+/* ──── HORÁRIOS LEGENDA ──── */
+.horarios-box {
+  background: var(--gold-pale);
+  border: 1px solid rgba(184,146,74,.2);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.horarios-title {
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .65rem;
+}
+.horarios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.hor-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .78rem;
+  color: var(--dark);
+}
+.hor-time {
+  font-weight: 600;
+  color: var(--gold);
+  min-width: 38px;
+}
+
+/* ──── OVERVIEW WEEK CARD ──── */
+.week-overview {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  background: var(--surface);
+}
+.week-banner {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.week-stripe {
+  width: 5px;
+  border-radius: 4px;
+  min-height: 40px;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+.week-header-text {}
+.week-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-bottom: .2rem;
+}
+.week-subtitle {
+  font-size: .77rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.week-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0 1.25rem .9rem 2.4rem;
+}
+
+/* ──── PROGRESS ──── */
+.progress-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 0;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), #D4A857);
+  border-radius: 0;
+  transition: width .4s ease;
+}
+.progress-label {
+  font-size: .68rem;
+  color: var(--muted);
+  padding: .5rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+}
+.progress-count {
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* ──── CHECKLIST PAGE ──── */
+.check-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.csm {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .9rem 1rem;
+  text-align: center;
+}
+.csm-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--charcoal);
+  line-height: 1;
+  margin-bottom: .25rem;
+}
+.csm-lbl { font-size: .7rem; color: var(--muted); }
+
+/* ──── REGRAS ──── */
+.rule-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: .75rem;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.rule-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 28px;
+}
+.rule-title {
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: .3rem;
+}
+.rule-body { font-size: .79rem; color: var(--muted); line-height: 1.65; }
+
+/* ──── FOOTER ──── */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: .72rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+@media (max-width: 640px) {
+  .header-top { padding: 1.1rem 1.25rem; }
+  .nav { padding: 0 1.25rem; }
+  .main { padding: 1.25rem 1rem 4rem; }
+  .task-body { padding-left: 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="brand-lock">
+      <span class="brand-name">Villa Veneza</span>
+      <div class="brand-divider"></div>
+      <span class="brand-doc">Social Media — Maio 2026</span>
+    </div>
+    <div class="header-meta">
+      <span class="meta-chip chip-gold">📅 01–31 de Maio</span>
+      <span class="meta-chip chip-white">Social Media Manager</span>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nav-btn active" onclick="showTab('visao',this)">Visão Geral</button>
+    <button class="nav-btn" onclick="showTab('s1',this)">S1 · Dia das Mães</button>
+    <button class="nav-btn" onclick="showTab('s2',this)">S2 · Reativação</button>
+    <button class="nav-btn" onclick="showTab('s3a',this)">S3A · PIX Day</button>
+    <button class="nav-btn" onclick="showTab('s3b',this)">S3B · Kits Blusas</button>
+    <button class="nav-btn" onclick="showTab('s4',this)">S4 · Kits Calças</button>
+    <button class="nav-btn" onclick="showTab('regras',this)">Regras</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ═══════════════ VISÃO GERAL ═══════════════ -->
+<div id="panel-visao" class="panel active">
+
+  <div class="intro-card">
+    <div class="intro-title">Calendário de Conteúdo · Maio 2026</div>
+    <div class="intro-body">
+      Este documento reúne todas as tarefas de criação e publicação de conteúdo nas redes sociais para o mês de maio. Cada tarefa está detalhada com <strong>formato, tema, gancho, horário de publicação e canais</strong>. Marque cada item como concluído conforme for publicando.
+    </div>
+  </div>
+
+  <div class="horarios-box">
+    <div class="horarios-title">⏰ Horários padrão de publicação</div>
+    <div class="horarios-grid">
+      <div class="hor-item"><span class="hor-time">12h</span> Reel 1 (alcance / descoberta)</div>
+      <div class="hor-item"><span class="hor-time">18h</span> Carrossel (feed)</div>
+      <div class="hor-item"><span class="hor-time">19h</span> Reel 2 (conversão / relacionamento)</div>
+      <div class="hor-item"><span class="hor-time">8h</span> Story 1 — abertura do dia</div>
+      <div class="hor-item"><span class="hor-time">10h</span> Story 2 — interação (enquete/quiz)</div>
+      <div class="hor-item"><span class="hor-time">13h</span> Story 3 — produto / detalhe</div>
+      <div class="hor-item"><span class="hor-time">17h</span> Story 4 — depoimento / bastidores</div>
+      <div class="hor-item"><span class="hor-time">20h</span> Story 5 — CTA com link</div>
+    </div>
+  </div>
+
+  <div class="check-summary">
+    <div class="csm"><div class="csm-val">5</div><div class="csm-lbl">Semanas de conteúdo</div></div>
+    <div class="csm"><div class="csm-val">62</div><div class="csm-lbl">Reels a produzir</div></div>
+    <div class="csm"><div class="csm-val">155</div><div class="csm-lbl">Stories a publicar</div></div>
+    <div class="csm"><div class="csm-val">31</div><div class="csm-lbl">Carrosséis a criar</div></div>
+    <div class="csm"><div class="csm-val">IG</div><div class="csm-lbl">Canal principal</div></div>
+    <div class="csm"><div class="csm-val">TK</div><div class="csm-lbl">Canal secundário</div></div>
+  </div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s1)"></div><span class="sec-label">Resumo das semanas</span></div>
+
+  <div class="week-overview">
+    <div class="week-banner">
+      <div class="week-stripe" style="background:var(--s1)"></div>
+      <div class="week-header-text">
+        <div class="week-title">Semana 1 · 01 a 10/05 · Dia das Mães</div>
+        <div class="week-subtitle">Apresentar os 2 Kits inéditos da Villa Veneza com sacola de presente. SEDEX Grátis para Sul e Sudeste nos dias 06, 07 e 08/05.</div>
+      </div>
+    </div>
+    <div class="week-pills">
+      <span class="tpill tp-reel">20 Reels</span>
+      <span class="tpill tp-story">50 Stories</span>
+      <span class="tpill tp-carrousel">10 Carrosséis</span>
+      <span class="tpill tp-urgent">Urgência 09/05</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    <div class="progress-label"><span>Progresso</span><span class="progress-count">0/80</span></div>
+  </div>
+
+  <div class="week-overview">
+    <div class="week-banner">
+      <div class="week-stripe" style="background:var(--s2)"></div>
+      <div class="week-header-text">
+        <div class="week-title">Semana 2 · 11 a 15/05 · Reativação</div>
+        <div class="week-subtitle">Conteúdo de novidades e bastidores com tom de "saudade". Período de reconexão com a base de seguidores.</div>
+      </div>
+    </div>
+    <div class="week-pills">
+      <span class="tpill tp-reel">10 Reels</span>
+      <span class="tpill tp-story">25 Stories</span>
+      <span class="tpill tp-carrousel">5 Carrosséis</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    <div class="progress-label"><span>Progresso</span><span class="progress-count">0/40</span></div>
+  </div>
+
+  <div class="week-overview">
+    <div class="week-banner">
+      <div class="week-stripe" style="background:var(--s3a)"></div>
+      <div class="week-header-text">
+        <div class="week-title">Semana 3A · 16 a 19/05 · PIX Day</div>
+        <div class="week-subtitle">Pré-aquecimento em 16/05. Flash sale exclusiva para pagamento via PIX nos dias 17, 18 e 19/05.</div>
+      </div>
+    </div>
+    <div class="week-pills">
+      <span class="tpill tp-reel">8 Reels</span>
+      <span class="tpill tp-story">20 Stories</span>
+      <span class="tpill tp-carrousel">4 Carrosséis</span>
+      <span class="tpill tp-urgent">Urgência 19/05</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    <div class="progress-label"><span>Progresso</span><span class="progress-count">0/32</span></div>
+  </div>
+
+  <div class="week-overview">
+    <div class="week-banner">
+      <div class="week-stripe" style="background:var(--s3b)"></div>
+      <div class="week-header-text">
+        <div class="week-title">Semana 3B · 20 a 25/05 · Lançamento Kits Blusas</div>
+        <div class="week-subtitle">Primeiro lançamento de kits de blusas da Villa Veneza. Teaser em 20/05 → Revelação em 21/05 → Venda a partir de 22/05.</div>
+      </div>
+    </div>
+    <div class="week-pills">
+      <span class="tpill tp-reel">12 Reels</span>
+      <span class="tpill tp-story">30 Stories</span>
+      <span class="tpill tp-carrousel">6 Carrosséis</span>
+      <span class="tpill tp-feed">Lançamento</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    <div class="progress-label"><span>Progresso</span><span class="progress-count">0/48</span></div>
+  </div>
+
+  <div class="week-overview">
+    <div class="week-banner">
+      <div class="week-stripe" style="background:var(--s4)"></div>
+      <div class="week-header-text">
+        <div class="week-title">Semana 4 · 25 a 27/05 · Kits de Calças</div>
+        <div class="week-subtitle">Kits selecionados de calças com condição especial de fechamento de mês. Tom de "kit curado", nunca de liquidação.</div>
+      </div>
+    </div>
+    <div class="week-pills">
+      <span class="tpill tp-reel">6 Reels</span>
+      <span class="tpill tp-story">15 Stories</span>
+      <span class="tpill tp-carrousel">3 Carrosséis</span>
+      <span class="tpill tp-urgent">Encerra 27/05</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    <div class="progress-label"><span>Progresso</span><span class="progress-count">0/24</span></div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ S1 ═══════════════ -->
+<div id="panel-s1" class="panel">
+  <div class="intro-card" style="border-top-color:var(--s1)">
+    <div class="intro-title">Semana 1 · 01 a 10/05 · Dia das Mães</div>
+    <div class="intro-body"><strong>Produto central:</strong> Kit 1 (Regata Linho Decote V + Calça Reta Barra Italiana) e Kit 2 (Canelada Regata com Gola + Calça Jogger Linho). Cada kit já inclui frete grátis e sacola de presente — a sacola deve aparecer em todos os conteúdos. <strong>SEDEX Grátis para Sul e Sudeste somente nos dias 06, 07 e 08/05.</strong></div>
+  </div>
+
+  <!-- 01/05 -->
+  <div class="sec"><div class="sec-bar" style="background:var(--s1)"></div><span class="sec-label">01/05 · Sexta-feira</span><span class="sec-date tpill tp-feed">Abertura da campanha</span></div>
+
+  <div class="task-card">
+    <div class="task-header" onclick="toggle(this)">
+      <div class="task-check" onclick="check(this,event)"></div>
+      <div class="task-info">
+        <div class="task-day">Reel 1 · 12h</div>
+        <div class="task-title">Apresentação dos dois kits — "Dois looks pensados para ela"</div>
+        <div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-tk">TikTok</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Alcance</span></div>
+      </div>
+      <div class="task-expand">▼</div>
+    </div>
+    <div class="task-body">
+      <div class="task-grid">
+        <div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Formato</div><div class="tg-content">Reel de 15 a 30 segundos. Mostrar Kit 1 e Kit 2 lado a lado. Close nas peças dobradas ou vestidas. Terminar com a sacola de presente em destaque.</div></div>
+        <div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho (primeiros 3 segundos)</div><div class="tg-content"><div class="copy-block">"Olha o presente que ela vai querer usar TODOS os dias, não só no domingo."</div></div></div>
+        <div class="tg-item"><div class="tg-label"><span class="tg-icon">📋</span>Legenda sugerida</div><div class="tg-content"><div class="copy-block">Kit Dia das Mães chegou ✨ Dois looks em linho, uma sacola especial e frete grátis. Ela merece. Link na bio. #DiadasMaes #VillaVeneza #ModaFeminina</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-header" onclick="toggle(this)">
+      <div class="task-check" onclick="check(this,event)"></div>
+      <div class="task-info">
+        <div class="task-day">Carrossel · 18h</div>
+        <div class="task-title">Kit 1 vs Kit 2 — qual é o estilo dela?</div>
+        <div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div>
+      </div>
+      <div class="task-expand">▼</div>
+    </div>
+    <div class="task-body">
+      <div class="task-grid">
+        <div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Estrutura dos slides</div><div class="tg-content"><ul><li><strong>Slide 1 (capa):</strong> "Qual é o presente perfeito para ela?" + imagem dos dois kits</li><li><strong>Slide 2–3:</strong> Detalhes Kit 1 — blusa + calça separadas com destaque de tecido</li><li><strong>Slide 4–5:</strong> Detalhes Kit 2 — blusa + calça separadas</li><li><strong>Slide 6:</strong> A sacola de presente inclusa no kit</li><li><strong>Slide 7 (CTA):</strong> "Escolha o dela — link na bio"</li></ul></div></div>
+        <div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Legenda</div><div class="tg-content"><div class="copy-block">Dois kits, dois estilos, uma sacola elegante — e frete por nossa conta. Qual combina mais com ela? 🌿 Link na bio.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-header" onclick="toggle(this)">
+      <div class="task-check" onclick="check(this,event)"></div>
+      <div class="task-info">
+        <div class="task-day">Reel 2 · 19h</div>
+        <div class="task-title">Unboxing da sacola de presente — "olha como fica lindo"</div>
+        <div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Conversão</span></div>
+      </div>
+      <div class="task-expand">▼</div>
+    </div>
+    <div class="task-body">
+      <div class="task-grid">
+        <div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Formato</div><div class="tg-content">Mostrar a sacola sendo montada: peças dobradas, sacola fechada, laço (se houver). Foco na apresentação visual. Revelar que é grátis no final.</div></div>
+        <div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"A sacola de presente já vem inclusa — sem pagar nada a mais."</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-header" onclick="toggle(this)">
+      <div class="task-check" onclick="check(this,event)"></div>
+      <div class="task-info">
+        <div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div>
+        <div class="task-title">5 Stories de abertura da semana</div>
+        <div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div>
+      </div>
+      <div class="task-expand">▼</div>
+    </div>
+    <div class="task-body">
+      <div class="task-grid">
+        <div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta dos 5 stories</div><div class="tg-content">
+          <ul>
+            <li><span class="hora-badge">8h</span>"Semana especial começou 🌸" — story de abertura com arte da campanha</li>
+            <li><span class="hora-badge">10h</span>Enquete: "Você está comprando o kit para presentear sua mãe ou para você mesma?"</li>
+            <li><span class="hora-badge">13h</span>Close no tecido linho — detalhe da textura da peça</li>
+            <li><span class="hora-badge">17h</span>Mostrar a sacola de presente (foto ou vídeo curto)</li>
+            <li><span class="hora-badge">20h</span>Link direto para o kit com chamada "Garanta o seu agora — frete já incluso"</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02/05 -->
+  <div class="sec"><div class="sec-bar" style="background:var(--s1)"></div><span class="sec-label">02/05 · Sábado</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">Look completo Kit 2 — Canelada Gola + Jogger Linho</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Alcance</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Look completo vestido. Mostrar o conjunto de diferentes ângulos. Destacar o caimento e o conforto. Gancho: "Ela vai amar usar todo dia — não só no domingo."</div></div><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"A roupa que ela vai amar usar todo dia. Não só no Dia das Mães."</div></div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">5 razões para presentear com moda — conteúdo relacional</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Capa: "5 razões para presentear com roupa (e não com buquê)" → Slides com cada razão → CTA final "Escolhe o kit dela — link na bio". Tom leve e bem-humorado.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">POV: "você acabou de encontrar o presente perfeito"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Conversão</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Formato POV (ponto de vista). Mostrar o kit sendo escolhido, embalado na sacola. Finalizar com sacola pronta para presentear. Gancho: "Olha o que chega na casa dela."</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 02</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>Bom dia sábado com arte da campanha</li><li><span class="hora-badge">10h</span>Poll: "Jogger ou Reta Barra Italiana — qual você usa?" (interação)</li><li><span class="hora-badge">13h</span>Bastidores: como a sacola de presente é montada</li><li><span class="hora-badge">17h</span>Repost/compartilhamento de cliente usando peça (se disponível)</li><li><span class="hora-badge">20h</span>Swipe com link direto para os kits</li></ul></div></div></div></div></div>
+
+  <!-- 03/05 -->
+  <div class="sec"><div class="sec-bar" style="background:var(--s1)"></div><span class="sec-label">03/05 · Domingo</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">Look completo Kit 1 — Regata V + Reta Barra Italiana</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-tk">TikTok</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Look Kit 1 completo vestido. Destacar a combinação da Regata Linho com a Calça Reta Barra Italiana. Gancho: "Elegância e conforto no mesmo look."</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">O que vem incluso no Kit — detalhamento completo</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Capa: "Tudo que vem no Kit Dia das Mães" → Slide peças do Kit 1 → Slide peças do Kit 2 → Slide sacola presente → Slide frete grátis → CTA "Link na bio".</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">"O que vestir no Dia das Mães" — 3 sugestões de look</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">3 sugestões de looks para o dia das mães. Os kits Villa Veneza aparecem como opção. Formato de lista rápida. Tom leve e aspiracional.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 03</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Segunda tem surpresa?" — gera curiosidade para a semana</li><li><span class="hora-badge">10h</span>Quiz interativo: "Qual kit combina com o estilo dela?" (Kit 1 ou Kit 2)</li><li><span class="hora-badge">13h</span>Bastidores da produção em Franca-SP</li><li><span class="hora-badge">17h</span>Close nas peças do Kit 1 (blusa + calça)</li><li><span class="hora-badge">20h</span>CTA: "Garanta antes que acabe — link na bio"</li></ul></div></div></div></div></div>
+
+  <!-- 04–05/05 condensado -->
+  <div class="sec"><div class="sec-bar" style="background:var(--s1)"></div><span class="sec-label">04/05 · Segunda-feira</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">"Frete + sacola grátis: o kit que ela realmente vai usar"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Reel comparativo ou narrativo. Mostrar a diferença entre presentear com algo genérico vs. o Kit VV. Destacar que o frete e a sacola já vêm inclusos.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Guia do presenteador: como acertar no presente</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Estrutura</div><div class="tg-content">6 slides com dicas de como presentear. Os kits aparecem como a solução prática ao longo dos slides. Tom educativo e leve.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Close nos detalhes da Blusa Canelada Gola — textura e caimento</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Foco em close no tecido. Mostrar a textura da canelada, o caimento no corpo, detalhe da gola. Tom premium e silencioso. Sem texto excessivo.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 04</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Ainda dá tempo de garantir antes do dia 10"</li><li><span class="hora-badge">10h</span>Contador regressivo até 10/05 (sticker nativo do IG)</li><li><span class="hora-badge">13h</span>Detalhe do linho — foto de close no tecido</li><li><span class="hora-badge">17h</span>Depoimento de cliente (print ou vídeo)</li><li><span class="hora-badge">20h</span>Link para o kit + "Sacola inclusa hoje"</li></ul></div></div></div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s1)"></div><span class="sec-label">05/05 · Terça-feira</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">Bastidores — como surgiu a ideia do Kit Dia das Mães</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Relacionamento</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Humanização da marca. Mostrar bastidores da criação: tecidos sendo escolhidos, equipe, produção em Franca. Tom próximo e verdadeiro. Não precisa de roteiro elaborado.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Look de cada kit em 3 ocasiões: trabalho, passeio, casual</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">6 slides de styling: Kit 1 nas 3 ocasiões (2 slides) + Kit 2 nas 3 ocasiões (2 slides) + slide final CTA. Mostrar o mesmo kit em cenários diferentes para demonstrar versatilidade.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">"Já comprou presente que ficou na gaveta?" — narrativa DSB</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Conversão</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Estrutura DSB</div><div class="tg-content"><strong>Dor:</strong> "Você já deu um presente que foi usado só uma vez?" → <strong>Solução:</strong> "O Kit Villa Veneza é diferente" → <strong>Benefício:</strong> "Ela vai usar toda semana, não só no domingo." Terminar mostrando o kit vestido + sacola.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 05</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>Bastidores da produção (foto ou vídeo)</li><li><span class="hora-badge">10h</span>Enquete: "Qual kit você escolheria para você?" (Kit 1 ou Kit 2)</li><li><span class="hora-badge">13h</span>Unboxing rápido da sacola de presente</li><li><span class="hora-badge">17h</span>Depoimento de cliente sobre o Kit 2</li><li><span class="hora-badge">20h</span>Swipe para comprar — link direto</li></ul></div></div></div></div></div>
+
+  <!-- 06/05 — SEDEX -->
+  <div class="sec"><div class="sec-bar" style="background:var(--s1)"></div><span class="sec-label">06/05 · Quarta-feira</span><span class="sec-date tpill tp-urgent">🚚 SEDEX Grátis começa</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h — PRIORITÁRIO</div><div class="task-title">🚚 Sedex Grátis para Sul e Sudeste — "ainda dá tempo"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-urgent">Urgência</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Reel de urgência logística. Mensagem principal: <strong>"Mora no Sul ou Sudeste? SEDEX grátis hoje, amanhã e sexta. O pedido chega antes do Dia das Mães."</strong> Mostrar os kits + sacola. Destacar que o pagamento via PIX garante confirmação mais rápida.</div></div><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"Se você mora no Sul ou Sudeste — hoje é o dia de garantir. SEDEX por nossa conta, entrega antes do domingo."</div></div></div><div class="tg-item"><div class="tg-label"><span class="tg-icon">⚠️</span>Importante</div><div class="tg-content">Esta oferta de SEDEX grátis é exclusiva para Sul e Sudeste e válida apenas 06, 07 e 08/05. Não comunicar para outras regiões.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Prazo de entrega por estado — Sul e Sudeste</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Estrutura</div><div class="tg-content">Capa: "Ainda dá tempo de receber antes do Dia das Mães" → Slides com prazo por estado das regiões Sul e Sudeste (confirmar prazos reais com a equipe de operações) → CTA final com link.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Comparativo bem-humorado: "Presente de última hora vs Kit Villa Veneza"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Tom leve e bem-humorado. Comparar a experiência de comprar um presente "de última hora" (correria, incerteza) vs. o Kit VV (fácil, elegante, sacola pronta). Não precisa ser muito elaborado — leveza é a chave.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 06 — foco no SEDEX Grátis</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span><span class="tpill tp-urgent">Urgência</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"SEDEX Grátis para Sul e Sudeste abriu — só por 3 dias 🚚"</li><li><span class="hora-badge">10h</span>Countdown: "3 dias de SEDEX grátis — aproveita agora"</li><li><span class="hora-badge">13h</span>"Qual o prazo para a sua cidade?" — slides ou caixa de perguntas</li><li><span class="hora-badge">17h</span>Depoimento de cliente de SP, RS ou outro estado sul/sudeste</li><li><span class="hora-badge">20h</span>CTA direto: link do kit + "SEDEX grátis só até sexta"</li></ul></div></div></div></div></div>
+
+  <!-- 07/05 -->
+  <div class="sec"><div class="sec-bar" style="background:var(--s1)"></div><span class="sec-label">07/05 · Quinta-feira</span><span class="sec-date tpill tp-urgent">🚚 SEDEX Grátis D2</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">"3 razões para a mãe preferir linho a perfume"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Conteúdo educativo e leve. Listagem de 3 razões para presentear com roupa de linho. Tom de produto, mas com narrativa de valor. Terminar mostrando o kit.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Tabela visual de prazo por estado — último dia de Sedex</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">⚠️</span>Atenção</div><div class="tg-content">Confirmar os prazos de entrega reais com a equipe de operações antes de publicar. Slide final deve destacar que o SEDEX grátis encerra amanhã (08/05).</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Urgência Sedex: "Último dia do Sedex grátis é amanhã"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-urgent">Urgência</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"O SEDEX grátis encerra amanhã. Se você ainda não garantiu o kit, hoje é o dia."</div></div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 07</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Entrega garantida antes do domingo?"</li><li><span class="hora-badge">10h</span>Poll: "Sedex ou transportadora normal?"</li><li><span class="hora-badge">13h</span>Bastidores da sacola sendo montada (foto ou vídeo curto)</li><li><span class="hora-badge">17h</span>"Ainda dá tempo — compre agora" com urgência visual</li><li><span class="hora-badge">20h</span>Link + "Sedex grátis só até amanhã"</li></ul></div></div></div></div></div>
+
+  <!-- 08/05 -->
+  <div class="sec"><div class="sec-bar" style="background:var(--s1)"></div><span class="sec-label">08/05 · Sexta-feira</span><span class="sec-date tpill tp-urgent">🚚 Último dia do SEDEX Grátis</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h — URGÊNCIA MÁXIMA</div><div class="task-title">Last call SEDEX grátis — "Hoje é o último dia"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-urgent">Last Call</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"Hoje é o último dia do SEDEX grátis. Sul e Sudeste — se você comprar agora, ainda chega antes do domingo."</div></div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Provas sociais — prints de clientes e depoimentos da semana</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Briefing</div><div class="tg-content">Reunir prints de mensagens de clientes satisfeitas, depoimentos via DM ou WhatsApp, fotos enviadas. Montar carrossel de prova social. Pedir autorização quando necessário.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Prova social: "Olha o que chegou para ela" — unboxing</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Simular ou mostrar um unboxing real do kit chegando: sacola, peças dentro, apresentação do presente. Tom aspiracional. Mostrar a experiência completa do recebimento.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 08 — urgência Sedex</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span><span class="tpill tp-urgent">Urgência</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Sedex grátis — último dia 🚚"</li><li><span class="hora-badge">10h</span>Timer countdown até o fim do dia</li><li><span class="hora-badge">13h</span>Unboxing da sacola de presente (vídeo curto)</li><li><span class="hora-badge">17h</span>"Ainda tem tempo — compra agora" com urgência</li><li><span class="hora-badge">20h</span>Last call + link direto para o kit</li></ul></div></div></div></div></div>
+
+  <!-- 09/05 -->
+  <div class="sec"><div class="sec-bar" style="background:var(--s1)"></div><span class="sec-label">09/05 · Sábado</span><span class="sec-date tpill tp-urgent">Last Call Geral</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">Last call da Semana 1 — "Amanhã é o dia, garanta agora"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-urgent">Urgência Máxima</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"Amanhã é o Dia das Mães. Ainda dá tempo. O kit com sacola de presente e frete grátis está disponível agora — link na bio."</div></div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Top motivos para escolher o Kit Villa Veneza</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Estrutura</div><div class="tg-content">Síntese da semana: Kit 1 + Kit 2 + Sacola Grátis + Frete Grátis + "Ela vai usar todo dia". 6 slides de fechamento da campanha. CTA final.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Emocional: "o que ela vai sentir quando abrir a sacola"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Tom emocional e aspiracional. Não mostrar produto diretamente — mostrar o sentimento de receber um presente elegante e inesperado. Pode ser representado de forma simples com a sacola sendo aberta.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 09 — urgência máxima</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span><span class="tpill tp-urgent">Urgência</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Último dia para garantir o kit 🌸"</li><li><span class="hora-badge">10h</span>"Você ainda não garantiu o seu?" — enquete ou texto direto</li><li><span class="hora-badge">13h</span>Depoimento real de cliente</li><li><span class="hora-badge">17h</span>Countdown visual: "24 horas para o Dia das Mães"</li><li><span class="hora-badge">20h</span>"Link na bio — entrega confirmada agora" (urgência de compra com PIX)</li></ul></div></div></div></div></div>
+
+  <!-- 10/05 -->
+  <div class="sec"><div class="sec-bar" style="background:var(--s1)"></div><span class="sec-label">10/05 · Domingo — Dia das Mães</span><span class="sec-date tpill tp-feed">🌸 Celebração — sem oferta</span></div>
+  <div class="task-card" style="border-top:2px solid var(--s1)"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">Post de celebração — "Para a mulher que você é" · SEM OFERTA</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Relacional</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">⚠️</span>Regra do dia</div><div class="tg-content"><strong>Nenhum preço, nenhum link de produto, nenhuma oferta hoje.</strong> Este é o dia de celebrar junto com a seguidora. Conteúdo 100% relacional e emocional.</div></div><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Reel de celebração. Pode ser uma mensagem da equipe, fotos inspiracionais, imagens de mulheres usando as peças. Texto central: "Para a mulher que você é." Sem produto em destaque.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Bastidores humanizados — "Por que a Villa Veneza faz o que faz"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Marca</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Bastidores da equipe, da produção em Franca, do propósito da marca. Tom de gratidão. Não vender nada — fortalecer o amor pela marca.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Feliz Dia das Mães — fotos inspiracionais sem produto direto</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Briefing</div><div class="tg-content">Carrossel de fotos com mensagens de celebração. Pode incluir fotos das peças, mas o texto deve ser de celebração, não de venda. Terminar com "Obrigada por fazer parte da nossa história."</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do Dia das Mães</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Feliz Dia das Mães 🌸" — arte especial da data</li><li><span class="hora-badge">10h</span>Repost de clientes recebendo e usando os kits (se tiver fotos)</li><li><span class="hora-badge">13h</span>Mensagem da equipe Villa Veneza</li><li><span class="hora-badge">17h</span>Celebração relacional — frases ou imagens inspiracionais</li><li><span class="hora-badge">20h</span>"Obrigada por confiar na gente" — encerramento do dia</li></ul></div></div></div></div></div>
+</div>
+
+<!-- ═══════════════ S2 ═══════════════ -->
+<div id="panel-s2" class="panel">
+  <div class="intro-card" style="border-top-color:var(--s2)">
+    <div class="intro-title">Semana 2 · 11 a 15/05 · Reativação</div>
+    <div class="intro-body">Tom da semana: <strong>novidades + saudade</strong>. O conteúdo desta semana foca em mostrar o que chegou de novo, bastidores e estilo de vida — sem pressão de venda. A ideia é reconectar e engajar a base antes de qualquer CTA de compra direto.</div>
+  </div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s2)"></div><span class="sec-label">11/05 · Segunda-feira</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">"Novidades que chegaram enquanto você estava sumida"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Alcance</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"Enquanto você estava sumida, a Villa Veneza não parou. Olha o que chegou."</div></div></div><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Tom leve e de saudade. Mostrar peças novas da coleção de forma rápida, como um tour de novidades. Sem urgência de venda.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">O que você perdeu em abril — novidades da coleção</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">6 slides mostrando peças novas da coleção. Sem preço explícito nos slides. CTA final: "Link na bio para ver tudo."</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Novidades de coleção — tour pelas peças</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Mostrar peças da coleção atual em look completo. Leve e aspiracional. Não é um Reel de oferta — é de inspiração.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 11</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Oi, a gente sentiu sua falta 🌿" — abertura acolhedora</li><li><span class="hora-badge">10h</span>"Sabia que tem frete grátis essa semana aqui?" — informativo, sem pressão</li><li><span class="hora-badge">13h</span>Novidade da coleção — foto ou vídeo curto</li><li><span class="hora-badge">17h</span>"Só clicar no link pra ver" — CTA suave</li><li><span class="hora-badge">20h</span>Frete grátis em destaque — link na bio</li></ul></div></div></div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s2)"></div><span class="sec-label">12/05 · Terça-feira</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">"5 looks que você pode montar agora" — educativo</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Reel estilo "look book" com 5 looks montados com peças da coleção atual. Rápido, visualmente rico. Inspiração de como combinar as peças.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Guia de estilo: como usar calça de linho em 5 ocasiões</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Conteúdo educativo de styling. Mostrar a mesma calça de linho em 5 situações diferentes: trabalho, passeio, jantar, viagem, dia casual. Gera salvamentos.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Bastidores VV — "Feita em Franca, pensada em você"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Relacionamento</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Humanização da marca. Mostrar a equipe, a produção, a fábrica em Franca-SP. Tom próximo e verdadeiro. Conecta a seguidora à origem do produto.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 12</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>Bastidores da equipe (foto do dia a dia)</li><li><span class="hora-badge">10h</span>Enquete: "Qual look é o seu estilo?" (opções visuais)</li><li><span class="hora-badge">13h</span>Produto em destaque (peça nova da coleção)</li><li><span class="hora-badge">17h</span>"Frete grátis ainda ativo essa semana"</li><li><span class="hora-badge">20h</span>Link direto para a loja</li></ul></div></div></div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s2)"></div><span class="sec-label">13/05 · Quarta-feira</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">"A roupa que te faz bem desde cedo" — rotina matinal</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Reel de estilo de vida. Mostrar uma rotina de manhã usando peças da coleção. Começar com o look, café, dia começando. Persona aspiracional que se cuida.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Por que linho é a melhor escolha para o outono/inverno</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Conteúdo educativo sobre o tecido de linho. Destacar: leveza, durabilidade, versatilidade, conforto, como cuidar. Cria autoridade e percepção de valor.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Depoimentos: "Ela voltou e adorou" — prova social</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Reel de prova social. Reunir prints ou vídeos de clientes que voltaram a comprar na VV. Tom: "clientes que estavam sumidas e voltaram a amar a marca." Pedido de autorização quando necessário.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 13</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Tem condição especial essa semana — você viu?" (informativo)</li><li><span class="hora-badge">10h</span>Depoimento de cliente (print com autorização)</li><li><span class="hora-badge">13h</span>Close no produto em destaque da semana</li><li><span class="hora-badge">17h</span>"Frete grátis sem mínimo — só essa semana"</li><li><span class="hora-badge">20h</span>Link + CTA suave</li></ul></div></div></div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s2)"></div><span class="sec-label">14/05 · Quinta-feira</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">UGC — Repost de clientes usando as peças</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Relacionamento</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Usar fotos ou vídeos enviados por clientes. Compilar em formato de Reel. Sempre pedir autorização antes de usar. Gancho: "É por conteúdo assim que a gente ama o que faz."</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Wishlist: as 6 peças mais pedidas da semana</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Curadoria das peças mais acessadas ou comentadas na semana. Pode ser verificado com a equipe de e-commerce. 1 peça por slide + detalhe + CTA no último slide.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">"Cansada de não ter nada pra usar?" — narrativa DSB</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Conversão</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Estrutura DSB</div><div class="tg-content"><strong>Dor:</strong> "Abre o armário e parece que não tem nada?" → <strong>Solução:</strong> Mostrar peças versáteis da coleção → <strong>Benefício:</strong> "Um look diferente todo dia com poucas peças."</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 14</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>UGC — repost de cliente (pedir autorização)</li><li><span class="hora-badge">10h</span>"Qual peça você está de olho?" (caixa de respostas)</li><li><span class="hora-badge">13h</span>Produto destaque da semana</li><li><span class="hora-badge">17h</span>"Última chamada — frete grátis encerra amanhã"</li><li><span class="hora-badge">20h</span>Link + urgência suave</li></ul></div></div></div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s2)"></div><span class="sec-label">15/05 · Sexta-feira</span><span class="sec-date tpill tp-urgent">Last Call frete grátis</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">"Frete grátis sem mínimo só até hoje" — urgência</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-urgent">Urgência</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"Hoje é o último dia do frete grátis sem valor mínimo. Qualquer peça, qualquer valor, frete por nossa conta."</div></div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Top 6 mais vendidas da semana — prova social</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Briefing</div><div class="tg-content">Verificar com a equipe as 6 peças mais vendidas ou mais vistas da semana. Montar carrossel com foto de cada peça + legenda curta. Prova social de demanda real.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">"O que comprar com frete grátis hoje" — tour pela loja</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Conversão</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Tour rápido pelas peças favoritas da coleção. "Se eu pudesse comprar uma coisa com o frete grátis hoje, seria essa." Tom pessoal e de curadoria. CTA direto no final.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 15 — último dia frete grátis</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span><span class="tpill tp-urgent">Urgência</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Último dia do frete grátis 🌿"</li><li><span class="hora-badge">10h</span>Countdown visual até o fim do dia</li><li><span class="hora-badge">13h</span>"Compra agora, chega essa semana"</li><li><span class="hora-badge">17h</span>Urgência final — visual de última chance</li><li><span class="hora-badge">20h</span>Last call — link direto + frete grátis destacado</li></ul></div></div></div></div></div>
+</div>
+
+<!-- ═══════════════ S3A ═══════════════ -->
+<div id="panel-s3a" class="panel">
+  <div class="intro-card" style="border-top-color:var(--s3a)">
+    <div class="intro-title">Semana 3A · 16 a 19/05 · PIX Day</div>
+    <div class="intro-body">Pré-aquecimento em <strong>16/05 (sábado)</strong>. A campanha de PIX Day abre em <strong>17/05</strong> e encerra em <strong>19/05</strong> à meia-noite. Todo o conteúdo desta semana reforça que o pagamento via PIX garante confirmação imediata. Tom energético e direto.</div>
+  </div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s3a)"></div><span class="sec-label">16/05 · Sábado</span><span class="sec-date tpill p3a">Pré-aquecimento</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">Teaser: "Amanhã tem algo exclusivo para quem paga com PIX"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Teaser misterioso. Não revelar a oferta — só gerar curiosidade. Mostrar algo que "está chegando amanhã" sem explicar o que é. Gancho: "Você usa PIX? Então amanhã é o seu dia."</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Teaser visual para o PIX Day</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Slides de expectativa. Pode ser: pistas visuais, contagem regressiva, "algo especial chega amanhã para quem usa PIX". Design com identidade da campanha PIX Day.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Educativo: "Por que PIX é a forma mais inteligente de pagar"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Conteúdo educativo e leve. Vantagens do PIX: confirmação imediata, sem taxas, entrega mais rápida. Tom sutil, preparando o terreno para amanhã.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories de pré-aquecimento PIX Day</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Tem algo especial chegando amanhã" — mistério</li><li><span class="hora-badge">10h</span>Enquete: "Você usa PIX para compras online?"</li><li><span class="hora-badge">13h</span>Teaser do produto que vai estar na oferta (sem revelar tudo)</li><li><span class="hora-badge">17h</span>"Amanhã é o dia — coloca o lembrete"</li><li><span class="hora-badge">20h</span>"Salva esse perfil para não perder amanhã"</li></ul></div></div></div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s3a)"></div><span class="sec-label">17/05 · Domingo</span><span class="sec-date tpill tp-urgent">💳 PIX Day — Abertura</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h — LANÇAMENTO</div><div class="task-title">Abertura PIX Day — "Condição exclusiva por 3 dias, só com PIX"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Lançamento</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"O PIX Day abriu. Por 3 dias, quem paga com PIX tem uma condição exclusiva. PIX confirma na hora — e a entrega é mais rápida."</div></div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">O que está incluso no PIX Day — mecânica + produtos</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Explicar a mecânica: o que é o PIX Day, qual a condição especial, quais produtos, como comprar. Claro e objetivo. Confirmação da condição com a equipe antes de publicar.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Produto em destaque com narrativa PIX</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Mostrar o produto âncora do PIX Day com a narrativa: "Essa peça com PIX fica ainda melhor." Tom de descoberta e oportunidade.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories de abertura PIX Day</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"PIX Day abriu 🔥" — arte de abertura</li><li><span class="hora-badge">10h</span>Countdown: "3 dias de condição especial"</li><li><span class="hora-badge">13h</span>Produto destaque com CTA</li><li><span class="hora-badge">17h</span>"Já garantiu o seu?"</li><li><span class="hora-badge">20h</span>Link direto + "PIX confirma na hora ⚡"</li></ul></div></div></div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s3a)"></div><span class="sec-label">18/05 · Segunda-feira</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">Prova social: "Quem já comprou no PIX Day"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Mostrar depoimentos, prints ou reações de clientes que já compraram no PIX Day. Urgência social: "as pessoas estão comprando — você ainda não?" Tom de comunidade.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Produtos mais procurados no PIX Day</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Curadoria dos produtos mais vistos/comprados no primeiro dia. Confirmar dados com a equipe de e-commerce. 1 produto por slide + CTA final.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">"Por que tantas pessoas estão comprando hoje" — urgência social</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"Sabe quando você percebe que todo mundo está aproveitando uma coisa e você ainda não viu? É isso. PIX Day ainda está ativo até amanhã."</div></div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 18</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Ainda tem tempo — PIX Day continua ⚡"</li><li><span class="hora-badge">10h</span>Depoimento de cliente que comprou ontem</li><li><span class="hora-badge">13h</span>Countdown: "Encerra amanhã à meia-noite"</li><li><span class="hora-badge">17h</span>"Último dia amanhã" — urgência crescendo</li><li><span class="hora-badge">20h</span>Link + reforço da condição especial</li></ul></div></div></div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s3a)"></div><span class="sec-label">19/05 · Terça-feira</span><span class="sec-date tpill tp-urgent">Last Call PIX Day</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h — URGÊNCIA MÁXIMA</div><div class="task-title">"Hoje é o último dia — meia-noite fecha"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-urgent">Last Call</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"Hoje é o último dia do PIX Day. Meia-noite fecha. PIX agora, confirmação imediata, entrega garantida."</div></div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">"Por que comprar hoje e não amanhã" — 4 razões</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">4 razões claras para comprar hoje: 1) condição especial encerra hoje 2) PIX confirma imediato 3) entrega mais rápida 4) estoque limitado. CTA final com link.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">"Eu não sabia que tinha essa condição" — tom de descoberta</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Tom de quem "acabou de descobrir" a condição e está compartilhando com alguém. Simula a naturalidade de uma descoberta. Termina com CTA urgente.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories last call PIX Day</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span><span class="tpill tp-urgent">Urgência</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Last call PIX Day — encerra hoje à meia-noite"</li><li><span class="hora-badge">10h</span>Timer: countdown até meia-noite (sticker nativo IG)</li><li><span class="hora-badge">13h</span>Urgência — "está acabando"</li><li><span class="hora-badge">17h</span>"Últimas horas" — visual de urgência</li><li><span class="hora-badge">20h</span>"PIX = D+0 — confirmação na hora ⚡" + link direto</li></ul></div></div></div></div></div>
+</div>
+
+<!-- ═══════════════ S3B ═══════════════ -->
+<div id="panel-s3b" class="panel">
+  <div class="intro-card" style="border-top-color:var(--s3b)">
+    <div class="intro-title">Semana 3B · 20 a 25/05 · Lançamento Kits Blusas</div>
+    <div class="intro-body">Primeiro lançamento de kits de blusas da Villa Veneza. Estratégia de 3 etapas: <strong>Teaser (20/05)</strong> → <strong>Revelação (21/05)</strong> → <strong>Venda com empurrada (22–25/05)</strong>. O teaser é fundamental — não revelar o produto antes do dia 21.</div>
+  </div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s3b)"></div><span class="sec-label">20/05 · Quarta-feira</span><span class="sec-date tpill p3b">🆕 Teaser — não revelar</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">Bastidores — "Está chegando uma novidade que você nunca viu aqui"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">⚠️</span>Importante</div><div class="tg-content">NÃO revelar o produto completo hoje. Mostrar apenas detalhes: tecido, close em uma parte, embalagem. O objetivo é gerar curiosidade para o Reel de revelação de amanhã.</div></div><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"Tem uma novidade chegando que nunca fizemos antes aqui na Villa Veneza. Salva esse perfil para não perder."</div></div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Teaser — slides de curiosidade</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Slides de expectativa. Pistas visuais sem revelar. Pode usar: detalhe de tecido, detalhe de cor, mensagem misteriosa. Terminar com "Amanhã revela. Salva."</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Close em detalhe do produto — sem revelar completo</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Mostrar apenas close no tecido, na cor, em um detalhe da blusa — sem mostrar o produto completo ou identificar que são kits. Aumenta a curiosidade para amanhã.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories de teaser</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Novidade chegando 🆕" — arte misteriosa</li><li><span class="hora-badge">10h</span>Enquete: "Chuta o que é?" (opções engraçadas ou reais)</li><li><span class="hora-badge">13h</span>Detalhe do produto sem revelar (close no tecido)</li><li><span class="hora-badge">17h</span>"Amanhã revela — salva esse perfil"</li><li><span class="hora-badge">20h</span>"Você vai querer ver isso amanhã. Juro."</li></ul></div></div></div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s3b)"></div><span class="sec-label">21/05 · Quinta-feira</span><span class="sec-date tpill tp-feed">🎉 Revelação oficial</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h — LANÇAMENTO</div><div class="task-title">Revelação dos Kits Blusas — "Chegou. Os primeiros kits exclusivos de blusa da VV"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Lançamento</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Revelação completa dos kits blusas. Mostrar cada peça, as combinações possíveis, o visual completo. Este é o Reel mais importante da semana — energia alta, apresentação impecável.</div></div><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"Chegou. Uma novidade que nunca tínhamos antes — os primeiros Kits Blusas exclusivos da Villa Veneza."</div></div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Os Kits Blusas — guia completo de modelos e combinações</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Apresentação detalhada: cada modelo de kit, peças inclusas, combinações possíveis, como usar. Referência visual completa. Gera salvamentos.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Apresentação detalhada — cada kit, cada peça, cada combinação</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Reel mais detalhado que o de revelação. Mostrar cada kit individualmente: nome, peças, tecido, como usar. Formato de apresentação completa.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories de revelação</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Chegou! Os Kits Blusas estão disponíveis 🆕"</li><li><span class="hora-badge">10h</span>Tour pelo kit no Stories (vídeo de 15s mostrando cada peça)</li><li><span class="hora-badge">13h</span>Close nas peças — textura e detalhes</li><li><span class="hora-badge">17h</span>Poll: "Qual kit você escolheria?" (opções dos modelos)</li><li><span class="hora-badge">20h</span>Link de compra — "Disponível agora"</li></ul></div></div></div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s3b)"></div><span class="sec-label">22 a 25/05 · Venda e empurrada</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">22/05 Sex · Reel 1 · 12h</div><div class="task-title">Styling: "3 looks com o Kit Blusas" — aspiracional</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Mostrar 3 combinações de looks usando os kits blusas. Visual rico, cenários aspiracionais. Demonstrar versatilidade: trabalho, lazer, social.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">22/05 Sex · Reel 2 · 19h</div><div class="task-title">"Sempre quis blusa combinando e nunca encontrou?" — narrativa DSB</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Conversão</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Estrutura</div><div class="tg-content"><strong>Dor:</strong> "Aquela situação de comprar uma blusa e não ter nada combinando." → <strong>Solução:</strong> Kit Blusas VV — já vem combinando → <strong>Benefício:</strong> "Look pronto, sem esforço."</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">23/05 Sáb · Reel 1 · 12h</div><div class="task-title">Exclusividade — "Você não vai encontrar esse kit em outro lugar"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"Kit exclusivo Villa Veneza — você não vai encontrar isso em outro lugar. Peças pensadas para combinar, produzidas aqui em Franca."</div></div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">24/05 Dom · Reel 1 · 12h</div><div class="task-title">"Como usar o kit blusa no outono/inverno" — styling com camadas</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Reel educativo de styling. Mostrar como usar as blusas do kit com camadas para o outono/inverno: blazer, cardigan, casaco. Tom prático e aspiracional.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">25/05 Seg · Reel 1 · 12h</div><div class="task-title">Emocional — "Por que a gente criou esses kits"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Relacionamento</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Bastidores da decisão de criar os kits. Por que a Villa Veneza desenvolveu esse produto. Tom de propósito e cuidado com a cliente. Humanização de marca.</div></div></div></div></div>
+
+  <div class="notice" style="margin-top:1rem"><strong>22–25/05:</strong> Além dos Reels acima, publicar Carrossel diário às 18h (styling, FAQ, combinações) e 5 Stories por dia seguindo a pauta de: abertura → interação → produto → depoimento/prova social → link CTA.</div>
+</div>
+
+<!-- ═══════════════ S4 ═══════════════ -->
+<div id="panel-s4" class="panel">
+  <div class="intro-card" style="border-top-color:var(--s4)">
+    <div class="intro-title">Semana 4 · 25 a 27/05 · Kits de Calças</div>
+    <div class="intro-body">Kits de calças selecionados com <strong>condição especial de fechamento de mês</strong>. <strong>Atenção ao tom:</strong> nunca chamar de liquidação, promoção ou queima. A narrativa é de "kit curado" — duas calças que combinam, com uma condição especial disponível por poucos dias. Encerra em <strong>27/05</strong>.</div>
+  </div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s4)"></div><span class="sec-label">25/05 · Segunda-feira</span><span class="sec-date tpill tp-feed">Abertura — Kits Calças</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">Abertura — "Kits de calças curados, condição especial de fechamento"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"Essa semana tem kits de calças selecionados com uma condição especial — a gente escolheu as melhores combinações de cores."</div></div></div><div class="tg-item"><div class="tg-label"><span class="tg-icon">⚠️</span>Tom obrigatório</div><div class="tg-content">NÃO usar as palavras: liquidação, promoção, queima, oferta, desconto agressivo. Usar: kit curado, condição especial, combinação exclusiva, fechamento de mês.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Os kits disponíveis — quais são as combinações</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Apresentar cada kit disponível: quais calças compõem o kit, as combinações de cores, como usar. Confirmar os kits específicos com a equipe antes de publicar. CTA final com link.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Apresentação dos kits selecionados — 2 cores que combinam</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Mostrar os kits disponíveis: calça A + calça B, lado a lado, mostrando como combinam. Visual rico. Tom de curadoria inteligente, não de promoção.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories de abertura dos Kits Calças</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Nova semana, kit novo 🔖" — arte de abertura</li><li><span class="hora-badge">10h</span>"Você sabia que dá pra comprar 2 calças em kit combinando?"</li><li><span class="hora-badge">13h</span>Produto em destaque — kit escolhido</li><li><span class="hora-badge">17h</span>Condição especial em destaque (confirmar texto com equipe)</li><li><span class="hora-badge">20h</span>Link + "Só até 27/05"</li></ul></div></div></div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s4)"></div><span class="sec-label">26/05 · Terça-feira</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h</div><div class="task-title">"Por que ter 2 calças de linho muda seu guarda-roupa"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Conteúdo educativo sobre a vantagem de ter 2 calças em cores complementares. Mostrar quantos looks diferentes ficam disponíveis com 2 calças bem escolhidas.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Guia de combinações: preta + bege, cru + marrom, verde + cinza</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Guia visual de combinações possíveis com os kits. Confirmar os kits específicos com a equipe. Mostrar cada combinação com looks montados.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Styling: "2 calças, 6 looks" — demonstração de versatilidade</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Pegar 2 calças de um kit e montar 6 looks diferentes. Mostrar a versatilidade das peças. Reel de styling rápido e visual.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories do dia 26</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"2 calças, o dobro de looks 🌿"</li><li><span class="hora-badge">10h</span>Enquete: "Qual kit você montaria?" (opções visuais)</li><li><span class="hora-badge">13h</span>Look do dia com peça do kit</li><li><span class="hora-badge">17h</span>Prova social (depoimento de cliente)</li><li><span class="hora-badge">20h</span>Link + condição especial destacada</li></ul></div></div></div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--s4)"></div><span class="sec-label">27/05 · Quarta-feira</span><span class="sec-date tpill tp-urgent">Último dia — encerra hoje</span></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 1 · 12h — URGÊNCIA</div><div class="task-title">"Hoje é o último dia — o kit some hoje"</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-urgent">Urgência</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">💬</span>Gancho</div><div class="tg-content"><div class="copy-block">"Hoje é o último dia dos kits de calças com condição especial. Encerra hoje à meia-noite."</div></div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Carrossel · 18h</div><div class="task-title">Encerramento de maio — recap e fechamento</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-carrousel">Carrossel</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🖼️</span>Slides</div><div class="tg-content">Último CTA para os kits de calças + slide de encerramento do mês de maio com mensagem de gratidão. Humanização de marca no final do mês.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Reel 2 · 19h</div><div class="task-title">Encerramento de maio — recap emocional da marca</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-reel">Reel</span><span class="tpill tp-feed">Relacional</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">🎬</span>Briefing</div><div class="tg-content">Reel de encerramento do mês. Pode mostrar momentos do mês: Dia das Mães, bastidores, looks, depoimentos. Tom de gratidão e pertencimento. Finaliza maio na memória afetiva da seguidora.</div></div></div></div></div>
+  <div class="task-card"><div class="task-header" onclick="toggle(this)"><div class="task-check" onclick="check(this,event)"></div><div class="task-info"><div class="task-day">Stories · 8h / 10h / 13h / 17h / 20h</div><div class="task-title">5 Stories de encerramento</div><div class="task-pills"><span class="tpill tp-ig">Instagram</span><span class="tpill tp-story">Stories</span><span class="tpill tp-urgent">Last Call</span></div></div><div class="task-expand">▼</div></div><div class="task-body"><div class="task-grid"><div class="tg-item"><div class="tg-label"><span class="tg-icon">📖</span>Pauta</div><div class="tg-content"><ul><li><span class="hora-badge">8h</span>"Último dia dos kits de calças 🔖"</li><li><span class="hora-badge">10h</span>Timer countdown até meia-noite</li><li><span class="hora-badge">13h</span>"Ainda tem o seu tamanho?" — urgência real</li><li><span class="hora-badge">17h</span>Last call final</li><li><span class="hora-badge">20h</span>"Obrigada pelo mês de maio ❤️" — encerramento relacional</li></ul></div></div></div></div></div>
+</div>
+
+<!-- ═══════════════ REGRAS ═══════════════ -->
+<div id="panel-regras" class="panel">
+  <div class="intro-card">
+    <div class="intro-title">Regras e Padrões de Publicação</div>
+    <div class="intro-body">Estas regras garantem consistência na comunicação e no resultado do mês. Leia antes de começar a produzir o conteúdo de maio.</div>
+  </div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--gold)"></div><span class="sec-label">Horários e frequência</span></div>
+  <div class="rule-card"><div class="rule-num">1</div><div><div class="rule-title">Horários padrão — não alterar sem alinhamento</div><div class="rule-body">Reel 1 às 12h · Carrossel às 18h · Reel 2 às 19h · Stories: 8h, 10h, 13h, 17h e 20h. Esses horários foram definidos com base no comportamento da audiência. Qualquer alteração deve ser validada antes.</div></div></div>
+  <div class="rule-card"><div class="rule-num">2</div><div><div class="rule-title">Volume mínimo diário</div><div class="rule-body">2 Reels + 5 Stories + 1 Carrossel por dia de conteúdo. Stories que não forem publicados no horário correto perdem o efeito de sequência. Prioridade máxima: nunca deixar um dia sem Stories.</div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--gold)"></div><span class="sec-label">Tom e linguagem</span></div>
+  <div class="rule-card"><div class="rule-num">3</div><div><div class="rule-title">A marca conversa — não anuncia</div><div class="rule-body">Todo o conteúdo deve ter o tom de uma marca que fala com a cliente de igual para igual. Evitar linguagem institucional ou comercial demais. Nunca "Confira nossa coleção" — prefira "Olha o que chegou para você."</div></div></div>
+  <div class="rule-card"><div class="rule-num">4</div><div><div class="rule-title">Tom da Semana 4 — nunca chamar de liquidação</div><div class="rule-body">Os kits da Semana 4 têm uma condição especial — mas nunca devem ser comunicados como liquidação, promoção ou queima. Usar sempre: "kit curado", "condição especial de fechamento", "combinação selecionada."</div></div></div>
+  <div class="rule-card"><div class="rule-num">5</div><div><div class="rule-title">10/05 — Dia das Mães sem oferta</div><div class="rule-body">No dia 10/05 (Dia das Mães) não publicar nenhum link de produto, preço ou chamada de compra. O conteúdo do dia é 100% celebrativo e relacional. As vendas foram feitas nos dias anteriores.</div></div></div>
+
+  <div class="sec"><div class="sec-bar" style="background:var(--gold)"></div><span class="sec-label">Produção e organização</span></div>
+  <div class="rule-card"><div class="rule-num">6</div><div><div class="rule-title">Produção em bloco antes de 01/05</div><div class="rule-body">Todo o conteúdo das Semanas 1 e 2 deve estar gravado e editado antes do início de maio. A Semana 1 (Dia das Mães) é muito intensa para produzir e publicar ao mesmo tempo. Agendar com antecedência.</div></div></div>
+  <div class="rule-card"><div class="rule-num">7</div><div><div class="rule-title">SEDEX Grátis — confirmar dados antes de publicar</div><div class="rule-body">Antes de publicar qualquer conteúdo sobre prazo de entrega (Dias 06, 07 e 08/05), confirmar com a equipe de operações os prazos reais por estado. Nunca publicar prazo sem confirmação.</div></div></div>
+  <div class="rule-card"><div class="rule-num">8</div><div><div class="rule-title">UGC — pedir autorização sempre</div><div class="rule-body">Qualquer repost, print de depoimento ou uso de conteúdo enviado por clientes exige autorização prévia da cliente. Manter registro das autorizações recebidas.</div></div></div>
+  <div class="rule-card"><div class="rule-num">9</div><div><div class="rule-title">Teaser dos Kits Blusas — não revelar antes de 21/05</div><div class="rule-body">O conteúdo do dia 20/05 é 100% teaser — nenhuma foto completa do kit, nenhum nome do produto, nenhum preço. A revelação oficial acontece somente no dia 21/05.</div></div></div>
+  <div class="rule-card"><div class="rule-num">10</div><div><div class="rule-title">Confirmar kits e condições com a equipe</div><div class="rule-body">Antes de publicar qualquer conteúdo sobre os Kits de Calças (Semana 4) ou o PIX Day, confirmar com a equipe: quais produtos estão inclusos, qual a condição especial, se há estoque disponível. Nunca comunicar um produto sem confirmação de estoque.</div></div></div>
+</div>
+
+</div><!-- end main -->
+
+<div class="footer">Villa Veneza · Social Media Manager · Planejamento Maio 2026 · Documento interno</div>
+
+<!-- MODAL PARA DIAS SEM EXPANDIR -->
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.task-expand');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  arrow.classList.toggle('open', !isOpen);
+}
+
+function check(el, event) {
+  event.stopPropagation();
+  el.classList.toggle('checked');
+  const card = el.closest('.task-card');
+  if (el.classList.contains('checked')) {
+    card.style.opacity = '.55';
+  } else {
+    card.style.opacity = '1';
+  }
+}
+</script>
+</body>
+</html>
